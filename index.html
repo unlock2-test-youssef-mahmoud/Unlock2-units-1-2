@@ -3,11 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f6feb">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Unlock 2 (1-2)">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="color-scheme" content="light dark">
 <title>مذاكرة الإنجليزي</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Playpen+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script>try{var d=document.documentElement,t=localStorage.getItem("englishStudy.theme"),f=localStorage.getItem("englishStudy.fs");if(t==="dark"||t==="light")d.setAttribute("data-theme",t);if(f==="1"||f==="2")d.setAttribute("data-fs",f)}catch(e){}</script>
 <style>
 :root{
   --bg:#f3f6fb; --card:#ffffff; --text:#16233b; --muted:#5a6a82; --line:#d9e1ee;
@@ -17,18 +26,27 @@
   --shadow:0 2px 10px rgba(22,35,59,.08);
 }
 @media (prefers-color-scheme:dark){
-  :root{
+  :root:not([data-theme="light"]){
     --bg:#0d1320; --card:#162033; --text:#e8eef9; --muted:#9fb0c8; --line:#2a3850;
     --blue-text:#6aa6ff; --blue-soft:#18294a; --amber-soft:#3a2f10;
     --ok:#4cc16a; --ok-bg:#12301c; --bad:#ff7b84; --bad-bg:#3a161b; --shadow:none;
   }
 }
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0d1320; --card:#162033; --text:#e8eef9; --muted:#9fb0c8; --line:#2a3850;
+  --blue-text:#6aa6ff; --blue-soft:#18294a; --amber-soft:#3a2f10;
+  --ok:#4cc16a; --ok-bg:#12301c; --bad:#ff7b84; --bad-bg:#3a161b; --shadow:none;
+}
+:root[data-theme="light"]{color-scheme:light}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
+html[data-fs="1"]{font-size:112.5%}
+html[data-fs="2"]{font-size:125%}
 body{
   margin:0; background:var(--bg); color:var(--text);
-  font-family:"Cairo",system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
-  font-size:16px; line-height:1.6;
+  font-family:"Playpen Sans","Cairo",system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
+  font-size:1rem; line-height:1.6;
 }
 button,input{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 .wrap{max-width:520px;margin:0 auto;padding:16px 14px calc(40px + env(safe-area-inset-bottom))}
@@ -139,6 +157,28 @@ a.link-brand:active{transform:scale(.99)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none !important;animation:none !important;scroll-behavior:auto !important}
 }
+.why{direction:rtl;text-align:right;line-height:1.9;margin:8px 0 0;padding-top:8px;border-top:1px dashed currentColor}.why .lbl{font-weight:800}.why .en{font-weight:700;color:var(--blue-text);unicode-bidi:isolate}
+
+/* bigger tap targets */
+.speak{width:54px;height:54px;font-size:1.4rem}
+.chip{min-height:48px;padding:8px 16px}
+.tabs button{padding:14px 4px}
+.opt{min-height:60px;padding:15px 16px}
+.btn{min-height:56px}
+.link{padding:12px 6px}
+/* tools row */
+.tools{display:flex;gap:8px;justify-content:flex-end;margin:-4px 0 10px}
+.tools button{min-width:48px;min-height:48px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--text);font-weight:800;font-size:1.05rem;cursor:pointer;padding:0 10px}
+.tools button:active{transform:scale(.96)}.tools button:disabled{opacity:.4}
+/* swipe + confetti */
+.scene{touch-action:pan-y}
+.flip.swipe{transition:transform .22s ease-out,opacity .22s}
+.swipehint[hidden]{display:none}.swipehint{text-align:center;color:var(--muted);font-size:.9rem;margin:-4px 0 10px}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+.confetti i{position:absolute;top:-14px;width:9px;height:14px;border-radius:2px;opacity:.95;animation:fall linear forwards}
+@keyframes fall{to{transform:translate3d(var(--dx),105vh,0) rotate(var(--rot))}}
+.cheer{font-size:1.15rem;font-weight:800;color:var(--ok)}
+.sharebtn{text-decoration:none}
 </style>
 </head>
 <body>
@@ -155,6 +195,7 @@ a.link-brand:active{transform:scale(.99)}
    HOW TO EDIT YOUR CONTENT  (this is the only part you need to touch)
    ---------------------------------------------------------------------
    1) VOCAB   : one line per word.
+        { u:3, w:"Allow", p:"فعل", a:"يسمح" },
       - u = the unit number the word belongs to (1, 2, 3, 4, 6, 7 ...).
       - w = English word, a = Arabic meaning.
       - p = part of speech in Arabic. OPTIONAL: leave "p" out and nothing is shown.
@@ -166,6 +207,7 @@ a.link-brand:active{transform:scale(.99)}
       - You need at least 3 words in total for the vocabulary quiz.
 
    2) GRAMMAR : one line per question.
+        { u:3, q:"She ____ to school.", o:["go","goes","going"], c:1, e:"شرح القاعدة بالعربي" },
       - u = the unit number (used by the unit filter).
       - q = the sentence, with ___ (3 or more underscores) where the gap is.
             Questions with no gap (e.g. "Which sentence is correct?") work too.
@@ -188,7 +230,7 @@ a.link-brand:active{transform:scale(.99)}
    ===================================================================== */
 
 const ACCESS_CODE = "";   // open to everyone: no code
-const APP_URL = "";   // no server: nothing is sent anywhere
+const APP_URL = "https://script.google.com/macros/s/AKfycbz8_JlJ62kT-uPvgnCGVpeuK74vnc8MfTiYRHbJ6KdXNRvAzfUPgqtqwKZpYjx_amSb/exec";
 // Photo shown next to your name in the header. Paste an image link or a
 // data: URL here. Leave "" to show your initials instead.
 const AVATAR = "data:image/webp;base64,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";
@@ -289,153 +331,153 @@ const VOCAB = [
 ];
 
 const GRAMMAR = [
-  /* ---------- Unit 1 (42 questions) ---------- */
-  { u:"1", q:"Yesterday, she ___ her homework.", o:["finished", "finish", "finishing"], c:0 },
-  { u:"1", q:"I ___ the email yesterday.", o:["didn't send", "didn't sent", "not sent"], c:0 },
-  { u:"1", q:"I ___ very tired last night.", o:["did", "was", "were"], c:1 },
-  { u:"1", q:"He ___ at school yesterday.", o:["wasn't", "weren't", "didn't"], c:0 },
-  { u:"1", q:"___ you finish your homework?", o:["Were", "Did", "Was"], c:1 },
-  { u:"1", q:"Where ___ you go last night?", o:["did", "was", "were"], c:0 },
-  { u:"1", q:"___ the trip fun?", o:["Were", "Did", "Was"], c:2 },
-  { u:"1", q:"Choose the correct sentence:", o:["He did went to school.", "He goed to school.", "He went to school."], c:2 },
-  { u:"1", q:"They ___ the museum last week.", o:["visit", "visiting", "visited"], c:2 },
-  { u:"1", q:"She ___ to the party last night.", o:["didn't go", "didn't went", "not go"], c:0 },
-  { u:"1", q:"They ___ at the concert yesterday.", o:["were", "was", "did"], c:0 },
-  { u:"1", q:"We ___ ready for the test.", o:["weren't", "wasn't", "didn't"], c:0 },
-  { u:"1", q:"___ she call you yesterday?", o:["Was", "Were", "Did"], c:2 },
-  { u:"1", q:"When ___ he finish the project?", o:["were", "did", "was"], c:1 },
-  { u:"1", q:"___ your parents happy with the results?", o:["Was", "Were", "Did"], c:1 },
-  { u:"1", q:"Choose the correct sentence:", o:["Did he were late?", "Was he late?", "Did he was late?"], c:1 },
-  { u:"1", q:"He ___ football with his friends on Friday.", o:["play", "plays", "played"], c:2 },
-  { u:"1", q:"We ___ the bus this morning.", o:["didn't miss", "didn't missed", "not missed"], c:0 },
-  { u:"1", q:"The weather ___ great during our trip.", o:["were", "did", "was"], c:2 },
-  { u:"1", q:"It ___ an easy exam.", o:["didn't", "wasn't", "weren't"], c:1 },
-  { u:"1", q:"___ they arrive on time?", o:["Were", "Did", "Was"], c:1 },
-  { u:"1", q:"Why ___ she leave early?", o:["was", "were", "did"], c:2 },
-  { u:"1", q:"___ he at home last night?", o:["Was", "Did", "Were"], c:0 },
-  { u:"1", q:"Choose the correct sentence:", o:["They was happy.", "They did happy.", "They were happy."], c:2 },
-  { u:"1", q:"Choose the correct sentence:", o:["This is a city beautiful.", "This is a beautifuls city.", "This is a beautiful city."], c:2 },
-  { u:"1", q:"Which noun is uncountable?", o:["information", "building", "park"], c:0 },
-  { u:"1", q:"I live in ___ old house.", o:["(no article)", "a", "an"], c:2 },
-  { u:"1", q:"There are ___ tourists in summer.", o:["a little", "many", "much"], c:1 },
-  { u:"1", q:"Which is a complete simple sentence?", o:["My uncle in Paris.", "Lives in Paris.", "My uncle lives in Paris."], c:2 },
-  { u:"1", q:"___ a nice park near my house.", o:["There am", "There is", "There are"], c:1 },
-  { u:"1", q:"The restaurants here are ___.", o:["cheaply", "cheap", "cheaps"], c:1 },
-  { u:"1", q:"Which noun is countable?", o:["music", "traffic", "house"], c:2 },
-  { u:"1", q:"She bought ___ apple.", o:["a", "(no article)", "an"], c:2 },
-  { u:"1", q:"We don't have ___ time.", o:["a few", "many", "much"], c:2 },
-  { u:"1", q:"What's missing: “Works at night.”", o:["subject", "verb", "object"], c:0 },
-  { u:"1", q:"___ many restaurants downtown.", o:["There are", "There isn't", "There is"], c:0 },
-  { u:"1", q:"She lives in a/an ___ area.", o:["quiet", "quiets", "quietly"], c:0 },
-  { u:"1", q:"Choose the correct sentence:", o:["I need some information.", "I need an information.", "I need some informations."], c:0 },
-  { u:"1", q:"There isn't ___ traffic here.", o:["(no article)", "a", "an"], c:0 },
-  { u:"1", q:"I'd like ___ information, please.", o:["many", "a little", "a few"], c:1 },
-  { u:"1", q:"What's missing: “She in Cairo.”", o:["object", "subject", "verb"], c:2 },
-  { u:"1", q:"___ a swimming pool here.", o:["There am not", "There isn't", "There aren't"], c:1 },
-  /* ---------- Unit 2 (38 questions) ---------- */
-  { u:"2", q:"___ she work on Fridays?", o:["Does", "Do", "Is"], c:0 },
-  { u:"2", q:"___ you ready?", o:["Do", "Does", "Are"], c:2 },
-  { u:"2", q:"What time ___ the shop open?", o:["do", "is", "does"], c:2 },
-  { u:"2", q:"A: Do you like tea? B: Yes, I ___.", o:["do", "am", "does"], c:0 },
-  { u:"2", q:"Right now, I ___ my homework.", o:["does", "do", "am doing"], c:2 },
-  { u:"2", q:"___ you listening to me?", o:["Is", "Are", "Do"], c:1 },
-  { u:"2", q:"I usually ___ coffee in the morning.", o:["am drinking", "drinking", "drink"], c:2 },
-  { u:"2", q:"Choose the correct sentence:", o:["Do he like tea?", "Does he like tea?", "Does he likes tea?"], c:1 },
-  { u:"2", q:"___ they live near here?", o:["Is", "Do", "Does"], c:1 },
-  { u:"2", q:"___ he speak Arabic?", o:["Is", "Does", "Do"], c:1 },
-  { u:"2", q:"___ I late?", o:["Am", "Do", "Is"], c:0 },
-  { u:"2", q:"Where ___ your parents live?", o:["are", "do", "does"], c:1 },
-  { u:"2", q:"A: Is he a teacher? B: Yes, he ___.", o:["'s", "does", "is"], c:2 },
-  { u:"2", q:"She ___ a book at the moment.", o:["read", "reads", "is reading"], c:2 },
-  { u:"2", q:"What ___ he doing right now?", o:["do", "does", "is"], c:2 },
-  { u:"2", q:"Look! It ___ outside.", o:["rains", "rain", "is raining"], c:2 },
-  { u:"2", q:"Choose the correct sentence:", o:["She not like it.", "She doesn't like it.", "She don't like it."], c:1 },
-  { u:"2", q:"___ we need tickets?", o:["Do", "Does", "Is"], c:0 },
-  { u:"2", q:"___ it rain a lot here?", o:["Do", "Are", "Does"], c:2 },
-  { u:"2", q:"___ this seat free?", o:["Is", "Does", "Are"], c:0 },
-  { u:"2", q:"When ___ she usually wake up?", o:["is", "does", "do"], c:1 },
-  { u:"2", q:"A: Does she cook well? B: No, she ___.", o:["isn't", "don't", "doesn't"], c:2 },
-  { u:"2", q:"They ___ football now.", o:["play", "plays", "are playing"], c:2 },
-  { u:"2", q:"___ they working today?", o:["Do", "Is", "Are"], c:2 },
-  { u:"2", q:"She ___ to school every day.", o:["is walking", "walk", "walks"], c:2 },
-  { u:"2", q:"Choose the correct sentence:", o:["They are watching TV.", "They is watching TV.", "They watching TV."], c:0 },
-  { u:"2", q:"The festival is ___ July.", o:["at", "on", "in"], c:2 },
-  { u:"2", q:"Choose the correct sentence:", o:["Always she is late.", "She always is late.", "She is always late."], c:2 },
-  { u:"2", q:"“She cleaned it.” — “it” is the ___.", o:["subject", "object", "adjective"], c:1 },
-  { u:"2", q:"Choose the correctly punctuated sentence:", o:["In, the morning we eat breakfast.", "In the morning we eat breakfast.", "In the morning, we eat breakfast."], c:2 },
-  { u:"2", q:"We'll meet ___ 6 o'clock.", o:["in", "at", "on"], c:1 },
-  { u:"2", q:"Choose the correct sentence:", o:["We usually visit them.", "We visit usually them.", "Usually we visit."], c:0 },
-  { u:"2", q:"Find the sentence with an adjective:", o:["The festival is in May.", "The festival is exciting.", "The festival starts today."], c:1 },
-  { u:"2", q:"“At noon, we ate.” Where's the phrase?", o:["at the start", "at the end", "there isn't one"], c:0 },
-  { u:"2", q:"The party is ___ Friday.", o:["in", "at", "on"], c:2 },
-  { u:"2", q:"Choose the correct sentence:", o:["I never eat meat.", "I not ever eat meat.", "I don't never eat meat."], c:0 },
-  { u:"2", q:"Which one has a prepositional phrase?", o:["The festival is fun.", "They celebrate the festival.", "The festival is in Egypt."], c:2 },
-  { u:"2", q:"The phrase usually comes ___ the object.", o:["after", "before", "never"], c:0 },
-  /* ---------- Units 1–2 (مختلط) (64 questions) ---------- */
-  { u:"1–2", q:"Last year, we ___ to Aswan by train.", o:["travel", "traveling", "traveled"], c:2 },
-  { u:"1–2", q:"___ your sister call you last night?", o:["Was", "Were", "Did"], c:2 },
-  { u:"1–2", q:"___ your parents speak English?", o:["Does", "Are", "Do"], c:2 },
-  { u:"1–2", q:"Look! The kids ___ in the garden.", o:["are playing", "play", "plays"], c:0 },
-  { u:"1–2", q:"Istanbul is ___ to visit.", o:["a historic city", "a city historic", "a historics city"], c:0 },
-  { u:"1–2", q:"My uncle gave me some good ___.", o:["advice", "advices", "an advice"], c:0 },
-  { u:"1–2", q:"She works in ___ office downtown.", o:["a", "an", "(no article)"], c:1 },
-  { u:"1–2", q:"There isn't ___ space in this room.", o:["a few", "many", "much"], c:2 },
-  { u:"1–2", q:"___ near the river.", o:["My family lives", "My family", "Lives"], c:0 },
-  { u:"1–2", q:"___ a good bakery on this street.", o:["There am", "There are", "There is"], c:2 },
-  { u:"1–2", q:"The concert starts ___ 8 o'clock.", o:["at", "on", "in"], c:0 },
-  { u:"1–2", q:"He ___ late for class.", o:["is often", "often is", "is late often"], c:0 },
-  { u:"1–2", q:"She organized ___ successfully.", o:["the event", "event", "a events"], c:0 },
-  { u:"1–2", q:"___ we relax.", o:["On weekends", "On, weekends", "On weekends,"], c:2 },
-  { u:"1–2", q:"We ___ a trip to the coast last month.", o:["planned", "planed", "planing"], c:0 },
-  { u:"1–2", q:"I usually ___ to work by bus.", o:["goes", "go", "am going"], c:1 },
-  { u:"1–2", q:"We always eat breakfast ___ the morning.", o:["on", "in", "at"], c:1 },
-  { u:"1–2", q:"She ___ her keys yesterday morning.", o:["lose", "lost", "losed"], c:1 },
-  { u:"1–2", q:"Where ___ you buy that jacket?", o:["was", "were", "did"], c:2 },
-  { u:"1–2", q:"___ the shop close at 9pm?", o:["Is", "Does", "Do"], c:1 },
-  { u:"1–2", q:"Right now, she ___ a report for work.", o:["writes", "is writing", "write"], c:1 },
-  { u:"1–2", q:"This neighborhood is ___.", o:["noisy", "noisys", "noisily"], c:0 },
-  { u:"1–2", q:"I have ___ money left this month.", o:["a little", "a few", "many"], c:0 },
-  { u:"1–2", q:"I saw ___ elephant at the zoo.", o:["a", "(no article)", "an"], c:2 },
-  { u:"1–2", q:"We saw ___ interesting shops today.", o:["a little", "a few", "much"], c:1 },
-  { u:"1–2", q:"___ a lot for work.", o:["She travels", "She", "Travels"], c:0 },
-  { u:"1–2", q:"___ several parks in this city.", o:["There is", "There are", "There isn't"], c:1 },
-  { u:"1–2", q:"We usually travel ___ the summer.", o:["on", "in", "at"], c:1 },
-  { u:"1–2", q:"They ___ visit us on weekends.", o:["sometimes", "are sometimes", "sometimes they"], c:0 },
-  { u:"1–2", q:"The ceremony is ___.", o:["beauty", "beautiful", "beautifully"], c:1 },
-  { u:"1–2", q:"___ they meet every year.", o:["At, dusk", "At dusk,", "Dusk at,"], c:1 },
-  { u:"1–2", q:"She ___ hard for her exams last week.", o:["studied", "studyed", "studies"], c:0 },
-  { u:"1–2", q:"Look! It ___ outside right now.", o:["rain", "rains", "is raining"], c:2 },
-  { u:"1–2", q:"My cousin lives ___ Cairo.", o:["on", "in", "at"], c:1 },
-  { u:"1–2", q:"They ___ the news until later.", o:["didn't hear", "didn't heard", "not heard"], c:0 },
-  { u:"1–2", q:"___ the museum open last month?", o:["Were", "Was", "Did"], c:1 },
-  { u:"1–2", q:"___ you tired after the trip?", o:["Do", "Does", "Are"], c:2 },
-  { u:"1–2", q:"___ you listening to this song?", o:["Are", "Do", "Is"], c:0 },
-  { u:"1–2", q:"We visited a/an ___ museum.", o:["ancient", "ancients", "ancient's"], c:0 },
-  { u:"1–2", q:"We need ___ before the trip.", o:["some advice", "some advices", "an advice"], c:0 },
-  { u:"1–2", q:"There isn't ___ parking here.", o:["a", "an", "(no article)"], c:2 },
-  { u:"1–2", q:"Could I have ___ sugar in my tea?", o:["a little", "a few", "many"], c:0 },
-  { u:"1–2", q:"___ a doctor.", o:["Is", "My cousin is", "My cousin"], c:1 },
-  { u:"1–2", q:"___ any good restaurants nearby.", o:["There am not", "There isn't", "There aren't"], c:2 },
-  { u:"1–2", q:"Her birthday is ___ March.", o:["on", "in", "at"], c:1 },
-  { u:"1–2", q:"I ___ miss my classes.", o:["don't never", "not ever", "never"], c:2 },
-  { u:"1–2", q:"They planned the party ___.", o:["the hall at", "hall the at", "at the hall"], c:2 },
-  { u:"1–2", q:"We always celebrate ___.", o:["in May", "May in", "the May"], c:0 },
-  { u:"1–2", q:"The children ___ excited about the trip.", o:["did", "were", "was"], c:1 },
-  { u:"1–2", q:"___ they happy with the hotel?", o:["Was", "Did", "Were"], c:2 },
-  { u:"1–2", q:"What time ___ the train leave?", o:["do", "is", "does"], c:2 },
-  { u:"1–2", q:"What ___ they doing at the moment?", o:["do", "is", "are"], c:2 },
-  { u:"1–2", q:"The beaches here ___.", o:["clean are", "are clean", "are cleans"], c:1 },
-  { u:"1–2", q:"She bought a new ___ for the trip.", o:["news", "suitcase", "luggage"], c:1 },
-  { u:"1–2", q:"He bought ___ umbrella yesterday.", o:["an", "(no article)", "a"], c:0 },
-  { u:"1–2", q:"There are ___ people waiting outside.", o:["much", "a lot of", "a little"], c:1 },
-  { u:"1–2", q:"___ famous.", o:["Is", "The bridge is", "The bridge"], c:1 },
-  { u:"1–2", q:"___ a train station near the hotel.", o:["There isn't", "There aren't", "There wasn't"], c:0 },
-  { u:"1–2", q:"I'll see you ___ Monday morning.", o:["at", "on", "in"], c:1 },
-  { u:"1–2", q:"We ___ busy on weekends.", o:["busy always", "always are", "are always"], c:2 },
-  { u:"1–2", q:"We watched ___ together.", o:["fireworks the", "a fireworks", "the fireworks"], c:2 },
-  { u:"1–2", q:"He ___ ready for the exam last week.", o:["didn't", "wasn't", "weren't"], c:1 },
-  { u:"1–2", q:"He doesn't have ___ friends yet.", o:["many", "a little", "much"], c:0 },
-  { u:"1–2", q:"___ a great view from here.", o:["There're", "There am", "There's"], c:2 },
+  /* ---------- Unit 1 ---------- */
+  {"u": "1", "q": "Yesterday, she ___ her homework.", "o": ["finished", "finish", "finishing"], "c": 0, "e": "«Yesterday» يعني الماضي البسيط، فنستخدم الفعل في الماضي «finished»."},
+  {"u": "1", "q": "I ___ the email yesterday.", "o": ["didn't send", "didn't sent", "not sent"], "c": 0, "e": "في نفي الماضي نستخدم «didn't» + الفعل في صورته الأصلية: «didn't send»."},
+  {"u": "1", "q": "I ___ very tired last night.", "o": ["did", "was", "were"], "c": 1, "e": "«I» مع الماضي لـ be تاخد «was»، و«very tired» صفة، فمش محتاجين «did»."},
+  {"u": "1", "q": "He ___ at school yesterday.", "o": ["wasn't", "weren't", "didn't"], "c": 0, "e": "«He» مفرد فناخد «wasn't»، و«at school» مكان مش فعل، فمفيش «didn't»."},
+  {"u": "1", "q": "___ you finish your homework?", "o": ["Were", "Did", "Was"], "c": 1, "e": "السؤال في الماضي بفعل عادي (finish) بيبدأ بـ «Did» + الفاعل + الفعل الأصلي."},
+  {"u": "1", "q": "Where ___ you go last night?", "o": ["did", "was", "were"], "c": 0, "e": "سؤال بـ «Where» عن فعل «go» في الماضي، فنقول «did you go»."},
+  {"u": "1", "q": "___ the trip fun?", "o": ["Were", "Did", "Was"], "c": 2, "e": "«the trip» مفرد وبعده صفة «fun»، فنسأل بـ «Was»."},
+  {"u": "1", "q": "Choose the correct sentence:", "o": ["He did went to school.", "He goed to school.", "He went to school."], "c": 2, "e": "في الماضي الفعل الشاذ «go» بيبقى «went»، ومن غير «did» في الجملة المثبتة."},
+  {"u": "1", "q": "They ___ the museum last week.", "o": ["visit", "visiting", "visited"], "c": 2, "e": "«last week» يعني الماضي، فنضيف «ed» للفعل: «visited»."},
+  {"u": "1", "q": "She ___ to the party last night.", "o": ["didn't go", "didn't went", "not go"], "c": 0, "e": "نفي الماضي: «didn't» + الفعل الأصلي «go» (من غير ed ولا went)."},
+  {"u": "1", "q": "They ___ at the concert yesterday.", "o": ["were", "was", "did"], "c": 0, "e": "«They» جمع مع be في الماضي: «were»، و«at the concert» مكان."},
+  {"u": "1", "q": "We ___ ready for the test.", "o": ["weren't", "wasn't", "didn't"], "c": 0, "e": "«We» جمع، والنفي مع be في الماضي: «weren't» (مش «didn't»)."},
+  {"u": "1", "q": "___ she call you yesterday?", "o": ["Was", "Were", "Did"], "c": 2, "e": "السؤال بفعل عادي «call» في الماضي بيبدأ بـ «Did»."},
+  {"u": "1", "q": "When ___ he finish the project?", "o": ["were", "did", "was"], "c": 1, "e": "سؤال بـ «When» وبعده الفاعل والفعل الأصلي «finish»، فنستخدم «did»."},
+  {"u": "1", "q": "___ your parents happy with the results?", "o": ["Was", "Were", "Did"], "c": 1, "e": "«your parents» جمع، والصفة «happy» بعد be، فنسأل بـ «Were»."},
+  {"u": "1", "q": "Choose the correct sentence:", "o": ["Did he were late?", "Was he late?", "Did he was late?"], "c": 1, "e": "«late» صفة، فالسؤال بـ be: «Was he late?». مينفعش نجمع «did» مع «was»."},
+  {"u": "1", "q": "He ___ football with his friends last Friday.", "o": ["play", "plays", "played"], "c": 2, "e": "«last Friday» يعني الماضي، فنستخدم الفعل في الماضي «played»."},
+  {"u": "1", "q": "We ___ the bus this morning.", "o": ["didn't miss", "didn't missed", "not missed"], "c": 0, "e": "نفي الماضي: «didn't» + «miss» الأصلية، مش «missed»."},
+  {"u": "1", "q": "The weather ___ great during our trip.", "o": ["were", "did", "was"], "c": 2, "e": "«The weather» مفرد ومعاها صفة «great»، فنستخدم «was»."},
+  {"u": "1", "q": "It ___ an easy exam.", "o": ["didn't", "wasn't", "weren't"], "c": 1, "e": "«It» مفرد، والنفي مع be في الماضي: «wasn't an easy exam»."},
+  {"u": "1", "q": "___ they arrive on time?", "o": ["Were", "Did", "Was"], "c": 1, "e": "السؤال في الماضي بفعل عادي «arrive» بيبدأ بـ «Did»."},
+  {"u": "1", "q": "Why ___ she leave early?", "o": ["was", "were", "did"], "c": 2, "e": "سؤال بـ «Why» + الفعل «leave» في الماضي: «did she leave»."},
+  {"u": "1", "q": "___ he at home last night?", "o": ["Was", "Did", "Were"], "c": 0, "e": "«at home» مكان، و«he» مفرد، فنسأل بـ «Was»."},
+  {"u": "1", "q": "Choose the correct sentence:", "o": ["They was happy.", "They did happy.", "They were happy."], "c": 2, "e": "«They» جمع مع be في الماضي: «were happy»، و«happy» صفة مش فعل."},
+  {"u": "1", "q": "Choose the correct sentence:", "o": ["This is a city beautiful.", "This is a beautifuls city.", "This is a beautiful city."], "c": 2, "e": "في الإنجليزي الصفة بتيجي قبل الاسم: «a beautiful city»، ومبتتجمعش."},
+  {"u": "1", "q": "Which noun is uncountable?", "o": ["information", "building", "park"], "c": 0, "e": "«information» غير معدود (مش بنقول informations)، أما «building» و«park» فمعدودين."},
+  {"u": "1", "q": "I live in ___ old house.", "o": ["(no article)", "a", "an"], "c": 2, "e": "«old» بيبدأ بحرف صوته متحرك، فنستخدم «an» مع المفرد: «an old house»."},
+  {"u": "1", "q": "There are ___ tourists in summer.", "o": ["a little", "many", "much"], "c": 1, "e": "«tourists» جمع معدود، فنستخدم «many». أما «much/a little» فمع غير المعدود."},
+  {"u": "1", "q": "Which is a complete simple sentence?", "o": ["My uncle in Paris.", "Lives in Paris.", "My uncle lives in Paris."], "c": 2, "e": "الجملة الكاملة لازم فيها فاعل وفعل: «My uncle lives in Paris»."},
+  {"u": "1", "q": "___ a nice park near my house.", "o": ["There am", "There is", "There are"], "c": 1, "e": "«a nice park» مفرد، فنقول «There is»."},
+  {"u": "1", "q": "The restaurants here are ___.", "o": ["cheaply", "cheap", "cheaps"], "c": 1, "e": "بعد be نحتاج صفة مش ظرف: «cheap». والصفة مبتخدش s."},
+  {"u": "1", "q": "Which noun is countable?", "o": ["music", "traffic", "house"], "c": 2, "e": "«house» معدود (a house)، أما «music» و«traffic» فغير معدودين."},
+  {"u": "1", "q": "She bought ___ apple.", "o": ["a", "(no article)", "an"], "c": 2, "e": "«apple» بيبدأ بحرف متحرك، فنستخدم «an»."},
+  {"u": "1", "q": "We don't have ___ time.", "o": ["a few", "many", "much"], "c": 2, "e": "«time» غير معدود في النفي، فنستخدم «much» (مش many ولا a few)."},
+  {"u": "1", "q": "What's missing: “Works at night.”", "o": ["subject", "verb", "object"], "c": 0, "e": "«Works at night» ناقصها فاعل (مين بيشتغل؟)، فالناقص «subject»."},
+  {"u": "1", "q": "___ many restaurants downtown.", "o": ["There are", "There isn't", "There is"], "c": 0, "e": "«many restaurants» جمع، فنقول «There are»."},
+  {"u": "1", "q": "She lives in a/an ___ area.", "o": ["quiet", "quiets", "quietly"], "c": 0, "e": "قبل الاسم «area» نحتاج صفة: «quiet». «quietly» ظرف."},
+  {"u": "1", "q": "Choose the correct sentence:", "o": ["I need some information.", "I need an information.", "I need some informations."], "c": 0, "e": "«information» غير معدود: «some information» وبدون a/an وبدون s."},
+  {"u": "1", "q": "There isn't ___ traffic here.", "o": ["(no article)", "a", "an"], "c": 0, "e": "«traffic» غير معدود، فمع النفي مفيش «a/an» قبله: «There isn't traffic»."},
+  {"u": "1", "q": "I'd like ___ information, please.", "o": ["many", "a little", "a few"], "c": 1, "e": "«information» غير معدود، فنستخدم «a little»."},
+  {"u": "1", "q": "What's missing: “She in Cairo.”", "o": ["object", "subject", "verb"], "c": 2, "e": "«She in Cairo» ناقصها فعل (is)، فالناقص «verb»."},
+  {"u": "1", "q": "___ a swimming pool here.", "o": ["There am not", "There isn't", "There aren't"], "c": 1, "e": "«a swimming pool» مفرد، فالنفي: «There isn't»."},
+  /* ---------- Unit 2 ---------- */
+  {"u": "2", "q": "___ she work on Fridays?", "o": ["Does", "Do", "Is"], "c": 0, "e": "سؤال عن عادة بفعل عادي (work) مع «she»، فنبدأ بـ «Does»."},
+  {"u": "2", "q": "___ you ready?", "o": ["Do", "Does", "Are"], "c": 2, "e": "«ready» صفة، فالسؤال بـ be: «Are you ready?»."},
+  {"u": "2", "q": "What time ___ the shop open?", "o": ["do", "is", "does"], "c": 2, "e": "«the shop» مفرد، والسؤال عن عادة، فنقول «does» + الفعل الأصلي."},
+  {"u": "2", "q": "A: Do you like tea? B: Yes, I ___.", "o": ["do", "am", "does"], "c": 0, "e": "الإجابة المختصرة لازم تكرر مساعد السؤال: «Do you like...؟» ← «Yes, I do»."},
+  {"u": "2", "q": "Right now, I ___ my homework.", "o": ["does", "do", "am doing"], "c": 2, "e": "«Right now» يعني حاليًا، فنستخدم المضارع المستمر: «am doing»."},
+  {"u": "2", "q": "___ you listening to me?", "o": ["Is", "Are", "Do"], "c": 1, "e": "«listening» حاليًا (مستمر)، فنسأل بـ be: «Are you listening»."},
+  {"u": "2", "q": "I usually ___ coffee in the morning.", "o": ["am drinking", "drinking", "drink"], "c": 2, "e": "«usually» تدل على عادة، فنستخدم المضارع البسيط: «drink»."},
+  {"u": "2", "q": "Choose the correct sentence:", "o": ["Do he like tea?", "Does he like tea?", "Does he likes tea?"], "c": 1, "e": "مع «he» نقول «Does»، وبعده الفعل الأصلي من غير s: «like»."},
+  {"u": "2", "q": "___ they live near here?", "o": ["Is", "Do", "Does"], "c": 1, "e": "«they» جمع فنقول «Do they live»."},
+  {"u": "2", "q": "___ he speak Arabic?", "o": ["Is", "Does", "Do"], "c": 1, "e": "«he» مفرد فنقول «Does he speak»."},
+  {"u": "2", "q": "___ I late?", "o": ["Am", "Do", "Is"], "c": 0, "e": "«I» مع صفة «late» بتاخد «Am»."},
+  {"u": "2", "q": "Where ___ your parents live?", "o": ["are", "do", "does"], "c": 1, "e": "«your parents» جمع، والفعل «live» عادي، فنقول «do» + الفاعل."},
+  {"u": "2", "q": "A: Is he a teacher? B: Yes, he ___.", "o": ["'s", "does", "is"], "c": 2, "e": "الإجابة المختصرة تكرر مساعد السؤال: «Is he...؟» ← «Yes, he is»."},
+  {"u": "2", "q": "She ___ a book at the moment.", "o": ["read", "reads", "is reading"], "c": 2, "e": "«at the moment» يعني دلوقتي، فنستخدم المضارع المستمر: «is reading»."},
+  {"u": "2", "q": "What ___ he doing right now?", "o": ["do", "does", "is"], "c": 2, "e": "«doing» مضارع مستمر، فنستخدم be مع «he»: «is»."},
+  {"u": "2", "q": "Look! It ___ outside.", "o": ["rains", "rain", "is raining"], "c": 2, "e": "«Look!» تدل على حدث بيحصل دلوقتي، فنستخدم «is raining»."},
+  {"u": "2", "q": "Choose the correct sentence:", "o": ["She not like it.", "She doesn't like it.", "She don't like it."], "c": 1, "e": "نفي المضارع مع «She» نقول «doesn't» + الفعل الأصلي."},
+  {"u": "2", "q": "___ we need tickets?", "o": ["Do", "Does", "Is"], "c": 0, "e": "«we» جمع والسؤال عن حاجة عامة بفعل «need»، فنستخدم «Do»."},
+  {"u": "2", "q": "___ it rain a lot here?", "o": ["Do", "Are", "Does"], "c": 2, "e": "«it» مفرد والفعل «rain» عادي، فنسأل بـ «Does»."},
+  {"u": "2", "q": "___ this seat free?", "o": ["Is", "Does", "Are"], "c": 0, "e": "«free» صفة، فالسؤال بـ be مع «this seat» (مفرد): «Is»."},
+  {"u": "2", "q": "When ___ she usually wake up?", "o": ["is", "does", "do"], "c": 1, "e": "سؤال عن عادة بـ «When» مع «she»، فنستخدم «does»."},
+  {"u": "2", "q": "A: Does she cook well? B: No, she ___.", "o": ["isn't", "don't", "doesn't"], "c": 2, "e": "الإجابة المختصرة لـ «Does she...؟» هي «No, she doesn't»."},
+  {"u": "2", "q": "They ___ football now.", "o": ["play", "plays", "are playing"], "c": 2, "e": "«now» تعني دلوقتي، فنستخدم المضارع المستمر مع «They»: «are playing»."},
+  {"u": "2", "q": "___ they working today?", "o": ["Do", "Is", "Are"], "c": 2, "e": "«working» مضارع مستمر، فنسأل بـ be مع «they»: «Are»."},
+  {"u": "2", "q": "She ___ to school every day.", "o": ["is walking", "walk", "walks"], "c": 2, "e": "«every day» عادة، فنستخدم المضارع البسيط مع «She»: «walks»."},
+  {"u": "2", "q": "Choose the correct sentence:", "o": ["They are watching TV.", "They is watching TV.", "They watching TV."], "c": 0, "e": "المضارع المستمر مع «They» نستخدم «are» + ing: «are watching»."},
+  {"u": "2", "q": "The festival is ___ July.", "o": ["at", "on", "in"], "c": 2, "e": "مع الشهور نستخدم «in»: «in July»."},
+  {"u": "2", "q": "Choose the correct sentence:", "o": ["Always she is late.", "She always is late.", "She is always late."], "c": 2, "e": "ظرف التكرار «always» بيجي بعد be: «is always late»."},
+  {"u": "2", "q": "“She cleaned it.” — “it” is the ___.", "o": ["subject", "object", "adjective"], "c": 1, "e": "«it» هي اللي وقع عليها الفعل «cleaned»، فهي «object»."},
+  {"u": "2", "q": "Choose the correctly punctuated sentence:", "o": ["In, the morning we eat breakfast.", "In the morning we eat breakfast.", "In the morning, we eat breakfast."], "c": 2, "e": "بعد العبارة التمهيدية «In the morning» بنحط فاصلة: «In the morning, we eat...»."},
+  {"u": "2", "q": "We'll meet ___ 6 o'clock.", "o": ["in", "at", "on"], "c": 1, "e": "مع الساعة نستخدم «at»: «at 6 o'clock»."},
+  {"u": "2", "q": "Choose the correct sentence:", "o": ["We usually visit them.", "We visit usually them.", "Usually we visit."], "c": 0, "e": "ظرف التكرار «usually» بيجي قبل الفعل الرئيسي: «We usually visit them»."},
+  {"u": "2", "q": "Find the sentence with an adjective:", "o": ["The festival is in May.", "The festival is exciting.", "The festival starts today."], "c": 1, "e": "الجملة اللي فيها صفة هي: «exciting»، بتوصف «the festival»."},
+  {"u": "2", "q": "“At noon, we ate.” Where's the phrase?", "o": ["at the start", "at the end", "there isn't one"], "c": 0, "e": "العبارة «At noon» جت في أول الجملة: «at the start»."},
+  {"u": "2", "q": "The party is ___ Friday.", "o": ["in", "at", "on"], "c": 2, "e": "مع الأيام نستخدم «on»: «on Friday»."},
+  {"u": "2", "q": "Choose the correct sentence:", "o": ["I never eat meat.", "I not ever eat meat.", "I don't never eat meat."], "c": 0, "e": "«never» نفي بالفعل، فمنقولش معاها «not» أو «don't» (ممنوع نفي مزدوج): «I never eat meat»."},
+  {"u": "2", "q": "Which one has a prepositional phrase?", "o": ["The festival is fun.", "They celebrate the festival.", "The festival is in Egypt."], "c": 2, "e": "العبارة «in Egypt» هي عبارة جر (حرف جر + اسم) في «The festival is in Egypt»."},
+  {"u": "2", "q": "The phrase usually comes ___ the object.", "o": ["after", "inside", "never"], "c": 0, "e": "عبارات الجر (زمان/مكان) غالبًا بتيجي بعد المفعول في آخر الجملة."},
+  /* ---------- Unit 1–2 ---------- */
+  {"u": "1–2", "q": "Last year, we ___ to Aswan by train.", "o": ["travel", "traveling", "traveled"], "c": 2, "e": "«Last year» ماضي، فنستخدم «traveled»."},
+  {"u": "1–2", "q": "___ your sister call you last night?", "o": ["Was", "Were", "Did"], "c": 2, "e": "السؤال بفعل «call» في الماضي بيبدأ بـ «Did»."},
+  {"u": "1–2", "q": "___ your parents speak English?", "o": ["Does", "Are", "Do"], "c": 2, "e": "«your parents» جمع، فنسأل بـ «Do» مع الفعل الأصلي «speak»."},
+  {"u": "1–2", "q": "Look! The kids ___ in the garden.", "o": ["are playing", "play", "plays"], "c": 0, "e": "«Look!» تدل على حدث حاليًا، فنستخدم «are playing»."},
+  {"u": "1–2", "q": "Istanbul is ___ to visit.", "o": ["a historic city", "a city historic", "a historics city"], "c": 0, "e": "الصفة قبل الاسم «a historic city» ولا يتغير شكل الصفة."},
+  {"u": "1–2", "q": "My uncle gave me some good ___.", "o": ["advice", "advices", "an advice"], "c": 0, "e": "«advice» غير معدود: بدون s وبدون an."},
+  {"u": "1–2", "q": "She works in ___ office downtown.", "o": ["a", "an", "(no article)"], "c": 1, "e": "«office» بيبدأ بصوت متحرك، فنستخدم «an»."},
+  {"u": "1–2", "q": "There isn't ___ space in this room.", "o": ["a few", "many", "much"], "c": 2, "e": "«space» غير معدود، فمع النفي نقول «much»."},
+  {"u": "1–2", "q": "___ near the river.", "o": ["My family lives", "My family", "Lives"], "c": 0, "e": "الجملة الكاملة فيها فاعل وفعل: «My family lives near the river»."},
+  {"u": "1–2", "q": "___ a good bakery on this street.", "o": ["There am", "There are", "There is"], "c": 2, "e": "«a good bakery» مفرد، فنقول «There is»."},
+  {"u": "1–2", "q": "The concert starts ___ 8 o'clock.", "o": ["at", "on", "in"], "c": 0, "e": "مع الساعة نستخدم «at»: «at 8 o'clock»."},
+  {"u": "1–2", "q": "He ___ late for class.", "o": ["is often", "often is", "is late often"], "c": 0, "e": "ظرف التكرار «often» بيجي بعد be: «is often late»."},
+  {"u": "1–2", "q": "She organized ___ successfully.", "o": ["the event", "event", "a events"], "c": 0, "e": "لازم مفعول واضح للفعل «organized»: «the event» (مفرد ومعاه the)."},
+  {"u": "1–2", "q": "___ we relax.", "o": ["On weekends", "On, weekends", "On weekends,"], "c": 2, "e": "عبارة بداية الجملة «On weekends» بتتحط بعدها فاصلة: «On weekends, we relax»."},
+  {"u": "1–2", "q": "We ___ a trip to the coast last month.", "o": ["planned", "planed", "planing"], "c": 0, "e": "الماضي من «plan» بيضاعف الحرف: «planned»."},
+  {"u": "1–2", "q": "I usually ___ to work by bus.", "o": ["goes", "go", "am going"], "c": 1, "e": "«usually» تدل على عادة، فنستخدم المضارع البسيط مع «I»: «go»."},
+  {"u": "1–2", "q": "We always eat breakfast ___ the morning.", "o": ["on", "in", "at"], "c": 1, "e": "مع أجزاء اليوم (morning) نستخدم «in the morning»."},
+  {"u": "1–2", "q": "She ___ her keys yesterday morning.", "o": ["lose", "lost", "losed"], "c": 1, "e": "الماضي الشاذ من «lose» هو «lost»."},
+  {"u": "1–2", "q": "Where ___ you buy that jacket?", "o": ["was", "were", "did"], "c": 2, "e": "سؤال بـ «Where» عن فعل «buy» في الماضي: «did you buy»."},
+  {"u": "1–2", "q": "___ the shop close at 9pm?", "o": ["Is", "Does", "Do"], "c": 1, "e": "سؤال عن عادة بفعل عادي «close» مع «the shop»: «Does»."},
+  {"u": "1–2", "q": "Right now, she ___ a report for work.", "o": ["writes", "is writing", "write"], "c": 1, "e": "«Right now» تعني دلوقتي، فنستخدم المضارع المستمر: «is writing»."},
+  {"u": "1–2", "q": "This neighborhood is ___.", "o": ["noisy", "noisys", "noisily"], "c": 0, "e": "بعد be نحتاج صفة: «noisy». «noisily» ظرف."},
+  {"u": "1–2", "q": "I have ___ money left this month.", "o": ["a little", "a few", "many"], "c": 0, "e": "«money» غير معدود، فنستخدم «a little»."},
+  {"u": "1–2", "q": "I saw ___ elephant at the zoo.", "o": ["a", "(no article)", "an"], "c": 2, "e": "«elephant» بيبدأ بصوت متحرك، فنستخدم «an»."},
+  {"u": "1–2", "q": "We saw ___ interesting shops today.", "o": ["a little", "a few", "much"], "c": 1, "e": "«shops» جمع معدود، فنستخدم «a few»."},
+  {"u": "1–2", "q": "___ a lot for work.", "o": ["She travels", "She", "Travels"], "c": 0, "e": "الجملة الكاملة فيها فاعل وفعل: «She travels a lot for work»."},
+  {"u": "1–2", "q": "___ several parks in this city.", "o": ["There is", "There are", "There isn't"], "c": 1, "e": "«several parks» جمع، فنقول «There are»."},
+  {"u": "1–2", "q": "We usually travel ___ the summer.", "o": ["on", "in", "at"], "c": 1, "e": "مع الفصول (summer) نستخدم «in the summer»."},
+  {"u": "1–2", "q": "They ___ visit us on weekends.", "o": ["sometimes", "are sometimes", "sometimes they"], "c": 0, "e": "ظرف التكرار «sometimes» بيجي قبل الفعل الرئيسي: «They sometimes visit»."},
+  {"u": "1–2", "q": "The ceremony is ___.", "o": ["beauty", "beautiful", "beautifully"], "c": 1, "e": "بعد be نحتاج صفة: «beautiful». «beauty» اسم."},
+  {"u": "1–2", "q": "___ they meet every year.", "o": ["At, dusk", "At dusk,", "Dusk at,"], "c": 1, "e": "عبارة بداية الجملة «At dusk» بتتحط بعدها فاصلة: «At dusk, they meet...»."},
+  {"u": "1–2", "q": "She ___ hard for her exams last week.", "o": ["studied", "studyed", "studies"], "c": 0, "e": "«last week» ماضي، و«study» بتتحول لـ «studied» (y ← ied)."},
+  {"u": "1–2", "q": "Look! It ___ outside right now.", "o": ["rain", "rains", "is raining"], "c": 2, "e": "«right now» تعني دلوقتي، فنستخدم «is raining»."},
+  {"u": "1–2", "q": "My cousin lives ___ Cairo.", "o": ["on", "in", "at"], "c": 1, "e": "مع المدن نستخدم «in»: «in Cairo»."},
+  {"u": "1–2", "q": "They ___ the news until later.", "o": ["didn't hear", "didn't heard", "not heard"], "c": 0, "e": "نفي الماضي: «didn't» + الفعل الأصلي «hear»."},
+  {"u": "1–2", "q": "___ the museum open last month?", "o": ["Were", "Was", "Do"], "c": 1, "e": "«open» هنا صفة بعد be، و«the museum» مفرد في الماضي، فنقول «Was the museum open؟»."},
+  {"u": "1–2", "q": "___ you tired after the trip?", "o": ["Do", "Does", "Are"], "c": 2, "e": "«tired» صفة، فالسؤال بـ be مع «you»: «Are»."},
+  {"u": "1–2", "q": "___ you listening to this song?", "o": ["Are", "Do", "Is"], "c": 0, "e": "«listening» مضارع مستمر، فنسأل بـ «Are you listening»."},
+  {"u": "1–2", "q": "We visited a/an ___ museum.", "o": ["ancient", "ancients", "ancient's"], "c": 0, "e": "الصفة قبل الاسم: «ancient museum»، ومبتخدش s."},
+  {"u": "1–2", "q": "We need ___ before the trip.", "o": ["some advice", "some advices", "an advice"], "c": 0, "e": "«advice» غير معدود: «some advice»."},
+  {"u": "1–2", "q": "There isn't ___ parking here.", "o": ["a", "an", "(no article)"], "c": 2, "e": "«parking» غير معدود، فمع النفي مفيش «a/an» قبله."},
+  {"u": "1–2", "q": "Could I have ___ sugar in my tea?", "o": ["a little", "a few", "many"], "c": 0, "e": "«sugar» غير معدود، فنستخدم «a little»."},
+  {"u": "1–2", "q": "___ a doctor.", "o": ["Is", "My cousin is", "My cousin"], "c": 1, "e": "الجملة الكاملة فيها فاعل وفعل: «My cousin is a doctor»."},
+  {"u": "1–2", "q": "___ any good restaurants nearby.", "o": ["There am not", "There isn't", "There aren't"], "c": 2, "e": "«restaurants» جمع، فالنفي: «There aren't»."},
+  {"u": "1–2", "q": "Her birthday is ___ March.", "o": ["on", "in", "at"], "c": 1, "e": "مع الشهور نستخدم «in»: «in March»."},
+  {"u": "1–2", "q": "I ___ miss my classes.", "o": ["don't never", "not ever", "never"], "c": 2, "e": "«never» فيها معنى النفي، فمقولش «don't never» (ممنوع نفي مزدوج)."},
+  {"u": "1–2", "q": "They planned the party ___.", "o": ["the hall at", "hall the at", "at the hall"], "c": 2, "e": "عبارة المكان «at the hall» بتيجي في آخر الجملة بعد المفعول."},
+  {"u": "1–2", "q": "We always celebrate ___.", "o": ["in May", "May in", "the May"], "c": 0, "e": "مع الشهور نستخدم «in May»."},
+  {"u": "1–2", "q": "The children ___ excited about the trip.", "o": ["did", "were", "was"], "c": 1, "e": "«The children» جمع مع be في الماضي: «were excited»."},
+  {"u": "1–2", "q": "___ they happy with the hotel?", "o": ["Was", "Did", "Were"], "c": 2, "e": "«happy» صفة، والسؤال بـ be مع «they»: «Were»."},
+  {"u": "1–2", "q": "What time ___ the train leave?", "o": ["do", "is", "does"], "c": 2, "e": "«the train» مفرد، والفعل «leave» عادي، فنقول «does»."},
+  {"u": "1–2", "q": "What ___ they doing at the moment?", "o": ["do", "is", "are"], "c": 2, "e": "«doing» مضارع مستمر، فنستخدم be مع «they»: «are»."},
+  {"u": "1–2", "q": "The beaches here ___.", "o": ["clean are", "are clean", "are cleans"], "c": 1, "e": "الجملة التقريرية: الفاعل ثم be ثم الصفة: «The beaches here are clean»."},
+  {"u": "1–2", "q": "She bought a new ___ for the trip.", "o": ["news", "suitcase", "luggage"], "c": 1, "e": "«a new ...» معناها مفرد معدود، فاختيار «suitcase». أما «news» و«luggage» فغير معدودين."},
+  {"u": "1–2", "q": "He bought ___ umbrella yesterday.", "o": ["an", "(no article)", "a"], "c": 0, "e": "«umbrella» بيبدأ بصوت متحرك، فنستخدم «an»."},
+  {"u": "1–2", "q": "There are ___ people waiting outside.", "o": ["much", "a lot of", "a little"], "c": 1, "e": "«people» جمع معدود، فنستخدم «a lot of»."},
+  {"u": "1–2", "q": "___ famous.", "o": ["Is", "The bridge is", "The bridge"], "c": 1, "e": "الجملة الكاملة فيها فاعل وفعل be: «The bridge is famous»."},
+  {"u": "1–2", "q": "___ a train station near the hotel.", "o": ["There isn’t", "There aren’t", "There am not"], "c": 0, "e": "«a train station» مفرد، والجملة نفي في الحاضر، فنقول «There isn't»."},
+  {"u": "1–2", "q": "I'll see you ___ Monday morning.", "o": ["at", "on", "in"], "c": 1, "e": "مع الأيام نستخدم «on»: «on Monday morning»."},
+  {"u": "1–2", "q": "We ___ busy on weekends.", "o": ["busy always", "always are", "are always"], "c": 2, "e": "ظرف التكرار «always» بيجي بعد be: «are always busy»."},
+  {"u": "1–2", "q": "We watched ___ together.", "o": ["fireworks the", "a fireworks", "the fireworks"], "c": 2, "e": "«fireworks» جمع معدود، ومعروف للمتكلم، فنستخدم «the fireworks»."},
+  {"u": "1–2", "q": "He ___ ready for the exam last week.", "o": ["didn't", "wasn't", "weren't"], "c": 1, "e": "«He» مفرد والنفي مع be في الماضي: «wasn't ready»."},
+  {"u": "1–2", "q": "He doesn't have ___ friends yet.", "o": ["many", "a little", "much"], "c": 0, "e": "«friends» جمع معدود، فنستخدم «many»."},
+  {"u": "1–2", "q": "___ a great view from here.", "o": ["There're", "There am", "There's"], "c": 2, "e": "«a great view» مفرد، فنستخدم «There's» (There is)."},
 ];
 
 /* =====================================================================
@@ -444,10 +486,9 @@ const GRAMMAR = [
 
 // localStorage is used only for: the access code, the student's email,
 // and a local copy of that student's saved words (so it works offline).
-const ACCESS_KEY = "englishStudy.accessCode.u12";
-const OPEN_MODE = true;   // no sign-in: progress is kept on this device only
+const ACCESS_KEY = "englishStudy.accessCode";
 const EMAIL_KEY = "englishStudy.email";
-const PROG_PREFIX = "englishStudy.progress.u12:";
+const PROG_PREFIX = "englishStudy.progress:";
 const EMAIL_RE = /^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$/;
 
 const esc = s => String(s).replace(/[&<>"']/g, c => (
@@ -469,15 +510,14 @@ const vocab = VOCAB.filter(v => v && v.w && v.a).map(v => Object.assign({}, v, {
 const grammar = GRAMMAR.filter(g => g && g.q && Array.isArray(g.o) && g.o.length >= 2 &&
   Number.isInteger(g.c) && g.c >= 0 && g.c < g.o.length).map(g => Object.assign({}, g, { u: g.u == null ? "" : String(g.u) }));
 const units = [...new Set(vocab.map(v => v.u).filter(Boolean))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
-const unitSort = (a, b) => (a === "1–2") - (b === "1–2") || a.localeCompare(b, undefined, { numeric: true });
-const gUnits = [...new Set(grammar.map(g => g.u).filter(Boolean))].sort(unitSort);
+const gUnits = [...new Set(grammar.map(g => g.u).filter(Boolean))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
 const unitsOf = kind => kind === "grammar" ? gUnits : units;
 const keyOf = v => v.u + "|" + v.w.toLowerCase();
 
 /* ---------- student progress: key -> {s:"k"|"l", t:ms} ---------- */
 let P = {};
 let dirty = false, ver = 0, loaded = false, sync = "idle", loginErr = "";
-let email = OPEN_MODE ? "guest" : (lsGet(EMAIL_KEY) || "");
+let email = lsGet(EMAIL_KEY) || "";
 let saveTimer = null, pushing = false;
 
 const enc = it => it.s + it.t.toString(36);
@@ -624,19 +664,49 @@ function render(focusSel) {
   else html = tabsView() + '<main id="main">' + (tab === "cards" ? cardsView() : quizView(tab)) + "</main>";
   $top.innerHTML = topView();
   $app.innerHTML = html;
+  if ($app.querySelector("[data-celebrate]")) confetti();
   if (focusSel) {
     const el = $app.querySelector(focusSel);
     if (el) el.focus();
   }
 }
 
+const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } } };
+function isDark() {
+  const t = document.documentElement.getAttribute("data-theme");
+  return t ? t === "dark" : !!(window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches);
+}
+function fsLevel() { return parseInt(document.documentElement.getAttribute("data-fs") || "0", 10) || 0; }
+function setFs(n) { n = Math.max(0, Math.min(2, n)); document.documentElement.setAttribute("data-fs", String(n)); store.set("englishStudy.fs", String(n)); }
+function confetti() {
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const box = document.createElement("div"); box.className = "confetti"; box.setAttribute("aria-hidden", "true");
+  const colors = ["#1f6feb", "#f2b01e", "#1a7f37", "#cf222e", "#8e24aa", "#00bcd4"];
+  for (let i = 0; i < 46; i++) {
+    const p = document.createElement("i");
+    p.style.left = Math.random() * 100 + "%";
+    p.style.background = colors[i % colors.length];
+    p.style.animationDuration = (1.8 + Math.random() * 1.6) + "s";
+    p.style.animationDelay = (Math.random() * 0.5) + "s";
+    p.style.setProperty("--dx", (Math.random() * 160 - 80) + "px");
+    p.style.setProperty("--rot", (Math.random() * 720 - 360) + "deg");
+    box.appendChild(p);
+  }
+  document.body.appendChild(box);
+  setTimeout(() => box.remove(), 4200);
+}
 function topView() {
   const tag = TELEGRAM_URL ? `a class="brand link-brand" href="${esc(TELEGRAM_URL)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(TEACHER_NAME)} — Telegram"` : 'div class="brand"';
   let h = `<${tag}>
     <div class="who">${AVATAR ? `<img class="avatar" src="${esc(AVATAR)}" alt="${esc(TEACHER_NAME)}">` : `<span class="avatar" aria-hidden="true">${esc([...TEACHER_NAME.split(" ").map(w => w[0]).join(" ")].join(""))}</span>`}
       <span class="nmwrap"><span class="nm" dir="ltr" lang="en">${esc(TEACHER_NAME)}</span><span class="sub" dir="ltr" lang="en">${esc(COURSE_LABEL)}</span></span></div></${TELEGRAM_URL ? "a" : "div"}>
-    <h1 class="sr">${esc(TEACHER_NAME)} — ${esc(COURSE_LABEL)}</h1>`;
-  if (unlocked && email && !OPEN_MODE) {
+    <h1 class="sr">${esc(TEACHER_NAME)} — ${esc(COURSE_LABEL)}</h1>
+    <div class="tools" role="group" aria-label="إعدادات العرض">
+      <button type="button" data-act="theme" aria-label="تبديل الوضع الليلي">${isDark() ? "☀️" : "🌙"}</button>
+      <button type="button" data-act="fsdown" aria-label="تصغير الخط"${fsLevel() === 0 ? " disabled" : ""}><span dir="ltr" style="font-size:.85em">A</span></button>
+      <button type="button" data-act="fsup" aria-label="تكبير الخط"${fsLevel() === 2 ? " disabled" : ""}><span dir="ltr" style="font-size:1.35em">A</span></button>
+    </div>`;
+  if (unlocked && email) {
     h += `<div class="acct">
       <span id="syncTxt" role="status" aria-live="polite">${esc(syncLabel())}</span>
       <button type="button" class="link" data-act="logout">تغيير الحساب</button></div>`;
@@ -689,7 +759,7 @@ function filterView(kind) {
   let h = "";
   const us = unitsOf(kind);
   if (us.length) {
-    h += `<span class="lbl" id="ulbl-${kind}">اليونتات</span><div class="chips" role="group" aria-labelledby="ulbl-${kind}">
+    h += `<div class="chips" role="group" aria-label="اليونتات">
       <button type="button" class="chip" data-act="unit" data-u="all" aria-pressed="${cfg.units === null}">الكل</button>` +
       us.map(u => `<button type="button" class="chip" data-act="unit" data-u="${esc(u)}" aria-pressed="${cfg.units !== null && cfg.units.has(u)}"><span dir="ltr">Unit ${esc(u)}</span></button>`).join("") + "</div>";
   }
@@ -760,6 +830,7 @@ function cardsView() {
     </div>
     <div class="speakrow">${speakBtn(w.w)}</div>
     <p class="hint" id="hint">${c.seen ? "هل تعرف هذه الكلمة؟" : "اضغط على البطاقة لقلبها"}</p>
+    <p class="swipehint" id="swh"${c.seen ? "" : " hidden"}>اسحب البطاقة يمين = أعرف · يسار = أتعلم</p>
     <div class="actions${c.seen ? " show" : ""}" id="actions">
       <button class="btn" type="button" data-act="know"${c.seen ? "" : " disabled"}>أعرف</button>
       <button class="btn amber" type="button" data-act="learn"${c.seen ? "" : " disabled"}>أتعلم</button>
@@ -780,6 +851,7 @@ function flipCard() {
     $app.querySelector("#actions").classList.add("show");
     $app.querySelectorAll("#actions button").forEach(b => { b.disabled = false; });
     $app.querySelector("#hint").textContent = "هل تعرف هذه الكلمة؟";
+    const swh = $app.querySelector("#swh"); if (swh) swh.hidden = false;
   }
 }
 
@@ -843,6 +915,7 @@ function vocabQ(item) {
   }
   return { item, opts: shuffle([{ t: item.a, ok: true }, ...ds.map(t => ({ t, ok: false }))]) };
 }
+const whyHtml = t => esc(t).replace(/«([^»]*)»/g, '<bdi class="en" dir="ltr" lang="en">$1</bdi>');
 function grammarQ(item) {
   return { item, opts: item.o.map((t, i) => ({ t, ok: i === item.c })) };
 }
@@ -888,7 +961,7 @@ function questionView(kind, q) {
       <strong>${ok ? "إجابة صحيحة" : "إجابة خاطئة"}</strong>
       ${isG && !ok ? `<p><span class="lbl">الجملة الصحيحة:</span><span dir="ltr" lang="en" style="display:block">${filled(cur.item, right.t)}</span></p>` : ""}
       ${!isG && !ok ? `<p>الإجابة الصحيحة: <b>${esc(right.t)}</b></p>` : ""}
-      ${isG && cur.item.e ? `<p>${esc(cur.item.e)}</p>` : ""}
+      ${isG && cur.item.e ? `<p class="why"><span class="lbl">الشرح:</span> ${whyHtml(cur.item.e)}</p>` : ""}
     </div>`;
     button = `<button class="btn block" type="button" data-act="next">${q.i === total - 1 ? "عرض النتيجة" : "التالي"}</button>`;
   } else {
@@ -906,9 +979,13 @@ function questionView(kind, q) {
 
 function resultView(kind, q) {
   const total = q.n, pct = Math.round(q.score / total * 100);
-  const msg = pct >= 80 ? "ممتاز! استمر على هذا المستوى."
-    : pct >= 50 ? "جيد، راجع أخطاءك وجرّب مرة أخرى."
-    : "لا بأس، راجع الأخطاء وأعد المحاولة.";
+  const msg = pct >= 80 ? "ما شاء الله! ممتاز، استمر على هذا المستوى 🎉"
+    : pct >= 50 ? "جيد! راجع أخطاءك وجرّب مرة أخرى 💪"
+    : "لا بأس، كل محاولة بتقرّبك أكتر. راجع الأخطاء وأعد المحاولة 🌱";
+  const celebrate = pct >= 80 && !q.celebrated; if (celebrate) q.celebrated = true;
+  const shareText = `جبت ${q.score} من ${total} (${pct}%) في ${kind === "vocab" ? "اختبار الكلمات" : "بنك القواعد"} — Unlock 2 مع ${TEACHER_NAME}`;
+  const shareUrl = /^https?:/.test(location.protocol) ? location.origin + location.pathname : "";
+  const shareHref = "https://t.me/share/url?url=" + encodeURIComponent(shareUrl || TELEGRAM_URL || "https://t.me") + "&text=" + encodeURIComponent(shareText);
   const items = q.wrong.map(cur => {
     const right = cur.opts.find(o => o.ok);
     return kind === "vocab"
@@ -919,13 +996,15 @@ function resultView(kind, q) {
     ? (q.added ? `<p class="note" role="status">تمت إضافة ${q.wrong.length} كلمة إلى «أتعلم» ✓</p>`
       : `<button class="btn amber block" type="button" data-act="addwrong">أضف الكلمات الخاطئة إلى «أتعلم» (${q.wrong.length})</button>`) : "";
   return `<section class="card center">
-    <h2 id="res" tabindex="-1">النتيجة النهائية</h2>
+    <h2 id="res" tabindex="-1"${celebrate ? ' data-celebrate="1"' : ""}>النتيجة النهائية</h2>
     <div class="score" dir="ltr">${q.score} / ${total}</div>
-    <p>${pct}% — ${msg}</p>
+    <p class="${pct >= 80 ? "cheer" : ""}">${pct}% — ${msg}</p>
     ${q.wrong.length ? `<h2 style="font-size:1rem;margin-top:14px">راجع أخطاءك</h2><ul class="review">${items}</ul>` : ""}
     <div class="stack" style="margin-top:16px">
+      ${q.wrong.length ? `<button class="btn amber block" type="button" data-act="retrywrong">إعادة الاختبار (${q.wrong.length})</button>` : ""}
       ${addBtn}
       <button class="btn block" type="button" data-act="again">اختبار جديد بنفس العدد</button>
+      <a class="btn ghost block sharebtn" href="${shareHref}" target="_blank" rel="noopener noreferrer">📤 شارك نتيجتك على تليجرام</a>
       <button class="btn ghost block" type="button" data-act="setup">تغيير الاختيار أو العدد</button>
     </div></section>`;
 }
@@ -1060,6 +1139,33 @@ const speakBtn = (w, extra = "") => (canSpeak || AUDIO[slugOf(w)])
   ? `<button type="button" class="speak${extra}" data-act="speak" data-w="${esc(w)}" aria-label="نطق الكلمة">🔊</button>` : "";
 
 /* ---------- events ---------- */
+
+/* swipe the flashcard: right = I know it, left = still learning (only after it was flipped) */
+(function () {
+  let x0 = null, y0 = 0, el = null, dx = 0;
+  $wrap.addEventListener("touchstart", e => {
+    const c = S.cards; el = e.target.closest(".flip");
+    if (!el || !c || !c.seen || c.done || e.touches.length !== 1) { el = null; return; }
+    x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; dx = 0; el.classList.remove("swipe"); el.style.transition = "none";
+  }, { passive: true });
+  $wrap.addEventListener("touchmove", e => {
+    if (!el || x0 === null) return;
+    dx = e.touches[0].clientX - x0;
+    const dy = e.touches[0].clientY - y0;
+    if (Math.abs(dy) > Math.abs(dx) * 1.3) return;
+    el.style.transform = `translateX(${dx}px) rotate(${dx / 18}deg) rotateY(180deg)`;
+  }, { passive: true });
+  $wrap.addEventListener("touchend", () => {
+    if (!el || x0 === null) return;
+    const node = el, d = dx; el = null; x0 = null; node.style.transition = "";
+    if (Math.abs(d) > 80) {
+      node.classList.add("swipe");
+      node.style.transform = `translateX(${d > 0 ? 500 : -500}px) rotate(${d > 0 ? 25 : -25}deg) rotateY(180deg)`; node.style.opacity = "0";
+      setTimeout(() => rateCard(d > 0), 200);
+    } else { node.classList.add("swipe"); node.style.transform = ""; }
+  });
+})();
+
 $wrap.addEventListener("submit", e => {
   if (e.target.id === "gate") {
     e.preventDefault();
@@ -1085,6 +1191,9 @@ $wrap.addEventListener("click", e => {
   switch (t.dataset.act) {
     case "speak": speakWord(t.dataset.w); break;
     case "logout": logout(); break;
+    case "theme": { const nt = isDark() ? "light" : "dark"; document.documentElement.setAttribute("data-theme", nt); store.set("englishStudy.theme", nt); render('[data-act="theme"]'); return; }
+    case "fsdown": setFs(fsLevel() - 1); render('[data-act="fsdown"]'); return;
+    case "fsup": setFs(fsLevel() + 1); render('[data-act="fsup"]'); return;
 
     case "unit": {
       const cfg = CFG[kind], u = t.dataset.u;
@@ -1125,17 +1234,15 @@ $wrap.addEventListener("click", e => {
       else { q.i++; q.sel = null; q.checked = false; render("#qh"); }
       break;
     case "addwrong": markMany(q.wrong.map(c => c.item), "l"); q.added = true; render("#res"); break;
+    case "retrywrong": { const qs = shuffle(q.wrong.map(c => c.item)).map(kind === "vocab" ? vocabQ : grammarQ);
+      S[kind] = { phase: "play", qs, n: qs.length, i: 0, sel: null, checked: false, score: 0, wrong: [], added: false }; render("#qh"); break; }
     case "again": startQuiz(kind, q.n); render("#qh"); break;
     case "setup": S[kind] = { phase: "setup" }; render("#setup"); break;
   }
 });
 
-if (OPEN_MODE) {
-  const loc = readLocal();
-  P = loc.items; dirty = false; sync = "local"; loaded = true;
-  render();
-} else if (unlocked && email) login(email); else render(unlocked ? "#email" : null);
+if (unlocked && email) login(email); else render(unlocked ? "#email" : null);
 </script>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "280011df17be4093bbec2d78bb5e4807"}'></script><!-- End Cloudflare Web Analytics -->
+<script>if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </body>
 </html>
